@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURIS - The Masterpiece of Energy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Prompt:wght@200;300;400;500&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        luxury: {
+                            black: '#050505',
+                            charcoal: '#0F0F0F',
+                            gold: '#C5A059',
+                            goldLight: '#E5C585',
+                            goldDark: '#8A6E36',
+                            platinum: '#E5E5E5'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Prompt', 'sans-serif'],
+                    },
+                    backgroundImage: {
+                        'gold-gradient': 'linear-gradient(135deg, #8A6E36 0%, #C5A059 50%, #E5C585 100%)',
+                        'dark-gradient': 'radial-gradient(circle at center, #1a1a1a 0%, #000000 100%)',
+                        'mesh': "url('https://www.transparenttextures.com/patterns/cubes.png')"
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #000; }
+        ::-webkit-scrollbar-thumb { background: linear-gradient(to bottom, #8A6E36, #C5A059); border-radius: 3px; }
+
+        body {
+            background-color: #050505;
+            color: #E5E5E5;
+            overflow-x: hidden;
+        }
+
+        /* Golden Text Effect */
+        .text-gradient-gold {
+            background: linear-gradient(to right, #BF953F, #FCF6BA, #B38728, #FBF5B7, #AA771C);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            background-size: 200% auto;
+            animation: shine 5s linear infinite;
+        }
+
+        /* Border Glow */
+        .border-glow {
+            position: relative;
+        }
+        .border-glow::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #C5A059, transparent);
+            transition: width 0.5s ease;
+        }
+        .border-glow:hover::after {
+            width: 100%;
+        }
+
+        @keyframes shine {
+            to { background-position: 200% center; }
+        }
+
+        /* Glassmorphism Luxury */
+        .glass-luxury {
+            background: rgba(20, 20, 20, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(197, 160, 89, 0.15);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Preloader */
+        #preloader {
+            position: fixed;
+            inset: 0;
+            background: #000;
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.8s ease;
+        }
+        .loader-ring {
+            width: 80px;
+            height: 80px;
+            border: 2px solid transparent;
+            border-top: 2px solid #C5A059;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        /* Image Styling */
+        .logo-img {
+            filter: drop-shadow(0 0 5px rgba(197, 160, 89, 0.3));
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-luxury-gold selection:text-black">
+
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="text-center">
+            <img src="images.png" alt="Loading" class="h-24 w-auto mb-4 animate-pulse mx-auto opacity-80" onerror="this.style.display='none'">
+            <div class="loader-ring mx-auto"></div>
+        </div>
+    </div>
+
+    <!-- Configuration -->
+    <script>
+        const websiteData = {
+            // ตั้งค่ารูปภาพตรงนี้
+            logo: "images.png", // ไฟล์โลโก้
+            productImage: "product-mi625.png", // ไฟล์รูปสินค้า MI-625
+            combinerImage: "combiner.png", // ไฟล์รูป Combiner Box
+            contact: {
+                tel: "02-XXX-XXXX",
+                line: "@auris.solar",
+                facebook: "Auris Solar"
+            }
+        };
+    </script>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 transition-all duration-500 bg-black/80 backdrop-blur-lg border-b border-white/5" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-24">
+                <!-- Logo Left -->
+                <div class="flex-shrink-0 cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <img id="nav-logo" src="" alt="AURIS" class="h-16 w-auto object-contain hover:brightness-110 transition-all">
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-12">
+                    <a href="#home" class="text-luxury-platinum hover:text-luxury-gold text-xs uppercase tracking-[0.2em] transition-colors border-glow py-2">Home</a>
+                    <a href="#masterpiece" class="text-luxury-platinum hover:text-luxury-gold text-xs uppercase tracking-[0.2em] transition-colors border-glow py-2">Collection</a>
+                    <a href="#technology" class="text-luxury-platinum hover:text-luxury-gold text-xs uppercase tracking-[0.2em] transition-colors border-glow py-2">Innovation</a>
+                    <a href="#contact" class="px-8 py-2 bg-transparent border border-luxury-gold text-luxury-gold hover:bg-luxury-gold hover:text-black transition-all duration-300 text-xs uppercase tracking-widest font-bold">Inquiry</a>
+                </div>
+
+                <!-- Mobile Button -->
+                <div class="md:hidden">
+                    <button id="mobile-btn" class="text-luxury-gold p-2">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="fixed inset-0 bg-black z-40 transform translate-x-full transition-transform duration-300 flex items-center justify-center">
+            <button id="close-mobile" class="absolute top-8 right-8 text-luxury-gold text-2xl"><i class="fas fa-times"></i></button>
+            <div class="text-center space-y-8">
+                <img id="mobile-menu-logo" src="" class="h-20 w-auto mx-auto mb-8">
+                <a href="#home" class="block text-2xl text-white font-serif italic" onclick="toggleMobile()">Home</a>
+                <a href="#masterpiece" class="block text-2xl text-white font-serif italic" onclick="toggleMobile()">Collection</a>
+                <a href="#technology" class="block text-2xl text-white font-serif italic" onclick="toggleMobile()">Innovation</a>
+                <a href="#contact" class="block text-2xl text-luxury-gold font-serif italic" onclick="toggleMobile()">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative h-screen flex items-center justify-center overflow-hidden">
+        <!-- Background Video/Image -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1542361345-89e58247f2d5?q=80&w=3270&auto=format&fit=crop" class="w-full h-full object-cover opacity-50 scale-105 animate-[pulse_10s_ease-in-out_infinite]" alt="Luxury Solar">
+            <div class="absolute inset-0 bg-gradient-to-b from-black via-black/60 to-black"></div>
+        </div>
+
+        <div class="relative z-10 text-center px-4 max-w-6xl mx-auto mt-16" data-aos="fade-up" data-aos-duration="1500">
+            <!-- Center Logo in Hero -->
+            <div class="mb-8 flex justify-center">
+                <img id="hero-logo" src="" alt="AURIS" class="h-24 md:h-32 w-auto object-contain drop-shadow-[0_0_25px_rgba(197,160,89,0.3)]">
+            </div>
+            
+            <h2 class="text-lg md:text-xl text-luxury-goldLight tracking-[0.5em] uppercase mb-4 font-light">The Pinnacle of Solar Energy</h2>
+            <h1 class="text-5xl md:text-7xl lg:text-8xl font-serif text-white mb-8 leading-tight">
+                Beyond <span class="text-gradient-gold italic">Perfection</span>
+            </h1>
+            <p class="text-gray-400 text-lg font-light mb-12 max-w-2xl mx-auto leading-relaxed">
+                สัมผัสประสบการณ์พลังงานสะอาดระดับ World Class กับ MI-625 <br>
+                นวัตกรรมที่ผสานความงามทางสถาปัตยกรรมเข้ากับวิศวกรรมระดับสูง
+            </p>
+            
+            <div class="flex flex-col md:flex-row gap-6 justify-center items-center">
+                <a href="#masterpiece" class="group relative px-10 py-4 bg-luxury-gold overflow-hidden">
+                    <span class="absolute inset-0 w-full h-full bg-white/20 group-hover:translate-x-full transition-transform duration-500 ease-out -translate-x-full"></span>
+                    <span class="relative text-black font-bold tracking-widest uppercase text-sm">Discover MI-625</span>
+                </a>
+                <div class="flex items-center gap-3 text-luxury-goldLight cursor-pointer hover:text-white transition">
+                    <div class="w-10 h-10 rounded-full border border-luxury-gold/30 flex items-center justify-center">
+                        <i class="fas fa-play text-xs ml-1"></i>
+                    </div>
+                    <span class="text-xs uppercase tracking-widest">Watch The Film</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Down -->
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-60">
+            <span class="text-[10px] tracking-[0.3em] uppercase rotate-90 mb-4 text-luxury-gold">Scroll</span>
+            <div class="w-[1px] h-16 bg-gradient-to-b from-luxury-gold to-transparent"></div>
+        </div>
+    </section>
+
+    <!-- The Masterpiece (Product) -->
+    <section id="masterpiece" class="py-32 bg-luxury-black relative">
+        <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-luxury-gold/5 rounded-full blur-[120px] pointer-events-none"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-24" data-aos="fade-up">
+                <span class="text-luxury-gold text-xs tracking-[0.3em] uppercase block mb-4">New Collection</span>
+                <h2 class="text-4xl md:text-6xl font-serif text-white">The Royal Series</h2>
+                <div class="w-24 h-[1px] bg-luxury-gold mx-auto mt-8"></div>
+            </div>
+
+            <!-- Product Card 1: MI-625 -->
+            <div class="grid md:grid-cols-2 gap-20 items-center mb-32">
+                <div class="relative group" data-aos="fade-right">
+                    <!-- Product Image Background Glow -->
+                    <div class="absolute inset-0 bg-gradient-to-tr from-luxury-gold/20 to-transparent rounded-full blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
+                    <img id="product-img-1" src="" onerror="this.src='https://images.unsplash.com/photo-1558449028-b53a39d100fc?q=80&w=1974&auto=format&fit=crop'" class="relative z-10 w-full h-auto object-contain drop-shadow-2xl transform group-hover:scale-105 transition-transform duration-700">
+                    
+                    <!-- Floating Badge -->
+                    <div class="absolute -top-4 -right-4 w-32 h-32 bg-gradient-to-br from-luxury-gold to-[#8A6E36] rounded-full flex flex-col items-center justify-center shadow-lg z-20 animate-bounce delay-700 duration-[3000ms]">
+                        <span class="text-black font-bold text-2xl font-serif">25</span>
+                        <span class="text-black text-[10px] uppercase tracking-wider text-center leading-tight">Years<br>Warranty</span>
+                    </div>
+                </div>
+                
+                <div class="space-y-8" data-aos="fade-left">
+                    <div class="flex items-center gap-4">
+                        <img id="logo-small-1" src="" class="h-8 w-auto opacity-70">
+                        <span class="text-3xl font-serif text-white italic">MI-625</span>
+                    </div>
+                    <p class="text-gray-400 font-light leading-loose text-lg">
+                        ที่สุดแห่งวิศวกรรม Micro Inverter ที่ถูกออกแบบมาเพื่อความสมบูรณ์แบบ รองรับแผงโซลาร์เซลล์ High Power สูงสุด 700W+ พร้อมระบบระบายความร้อนอัจฉริยะที่เงียบสนิทและทรงพลัง
+                    </p>
+                    
+                    <ul class="space-y-4 border-l border-luxury-gold/20 pl-6">
+                        <li class="flex items-center text-luxury-platinum">
+                            <span class="w-2 h-2 bg-luxury-gold rounded-full mr-4"></span>
+                            Maximum Output Power: 625 VA
+                        </li>
+                        <li class="flex items-center text-luxury-platinum">
+                            <span class="w-2 h-2 bg-luxury-gold rounded-full mr-4"></span>
+                            Efficiency: 97.4% (World Class)
+                        </li>
+                        <li class="flex items-center text-luxury-platinum">
+                            <span class="w-2 h-2 bg-luxury-gold rounded-full mr-4"></span>
+                            Protection: IP67 Waterproof
+                        </li>
+                    </ul>
+
+                    <div class="pt-6">
+                        <button class="text-luxury-gold uppercase tracking-[0.2em] text-xs hover:text-white transition-colors flex items-center gap-2 group">
+                            View Full Specifications <i class="fas fa-arrow-right transform group-hover:translate-x-2 transition-transform"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Card 2: Combiner -->
+            <div class="grid md:grid-cols-2 gap-20 items-center">
+                <div class="order-2 md:order-1 space-y-8" data-aos="fade-right">
+                    <div class="flex items-center gap-4">
+                        <img id="logo-small-2" src="" class="h-8 w-auto opacity-70">
+                        <span class="text-3xl font-serif text-white italic">Smart Combiner</span>
+                    </div>
+                    <p class="text-gray-400 font-light leading-loose text-lg">
+                        หัวใจสำคัญของการจัดการพลังงาน ควบคุมทุกอย่างผ่านปลายนิ้วด้วยระบบ AI Cloud Monitoring ที่แม่นยำและรวดเร็ว ดีไซน์หรูหราทนทาน พร้อมติดตั้งภายนอกอาคาร
+                    </p>
+                     <ul class="space-y-4 border-l border-luxury-gold/20 pl-6">
+                        <li class="flex items-center text-luxury-platinum">
+                            <span class="w-2 h-2 bg-luxury-gold rounded-full mr-4"></span>
+                            Smart Connection (WiFi / Ethernet)
+                        </li>
+                        <li class="flex items-center text-luxury-platinum">
+                            <span class="w-2 h-2 bg-luxury-gold rounded-full mr-4"></span>
+                            Real-time Cloud Monitoring
+                        </li>
+                    </ul>
+                </div>
+                <div class="order-1 md:order-2 relative group" data-aos="fade-left">
+                     <div class="absolute inset-0 bg-gradient-to-tl from-luxury-gold/20 to-transparent rounded-full blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
+                    <img id="product-img-2" src="" onerror="this.src='https://plus.unsplash.com/premium_photo-1682145930967-5d519253f5d5?q=80&w=2070&auto=format&fit=crop'" class="relative z-10 w-full h-auto object-contain drop-shadow-2xl">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Us (Grid) -->
+    <section id="technology" class="py-24 bg-[#0a0a0a] relative overflow-hidden">
+        <div class="absolute inset-0 bg-mesh opacity-5"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="glass-luxury p-10 hover:-translate-y-2 transition-transform duration-500 group" data-aos="fade-up" data-aos-delay="0">
+                    <i class="fas fa-shield-alt text-4xl text-luxury-gold mb-6 group-hover:scale-110 transition-transform"></i>
+                    <h3 class="text-xl font-serif text-white mb-4">Ultimate Safety</h3>
+                    <p class="text-gray-400 text-sm font-light leading-relaxed">
+                        ปลอดภัยสูงสุดด้วยแรงดันไฟ DC ต่ำกว่า 60V (Low Voltage) หมดกังวลเรื่องอัคคีภัยและการเกิด Arc Fault 100%
+                    </p>
+                </div>
+                <!-- Card 2 -->
+                <div class="glass-luxury p-10 hover:-translate-y-2 transition-transform duration-500 group" data-aos="fade-up" data-aos-delay="100">
+                    <i class="fas fa-magic text-4xl text-luxury-gold mb-6 group-hover:scale-110 transition-transform"></i>
+                    <h3 class="text-xl font-serif text-white mb-4">Plug & Play Luxury</h3>
+                    <p class="text-gray-400 text-sm font-light leading-relaxed">
+                        การติดตั้งที่ง่ายดายแต่เหนือระดับ ไม่มีการตัดต่อสายไฟ (No-cutting) รักษาความสวยงามของบ้านคุณให้สมบูรณ์แบบ
+                    </p>
+                </div>
+                <!-- Card 3 -->
+                <div class="glass-luxury p-10 hover:-translate-y-2 transition-transform duration-500 group" data-aos="fade-up" data-aos-delay="200">
+                    <i class="fas fa-mobile-alt text-4xl text-luxury-gold mb-6 group-hover:scale-110 transition-transform"></i>
+                    <h3 class="text-xl font-serif text-white mb-4">Elite Monitoring</h3>
+                    <p class="text-gray-400 text-sm font-light leading-relaxed">
+                        ควบคุมและตรวจสอบการผลิตไฟฟ้าได้ทุกที่ทั่วโลกผ่าน Application ที่ออกแบบมาเพื่อ Lifestyle ระดับพรีเมียม
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparison (Redesigned) -->
+    <section class="py-24 bg-luxury-black border-y border-white/5">
+        <div class="max-w-5xl mx-auto px-4">
+            <div class="text-center mb-16">
+                 <img id="comp-logo" src="" class="h-12 w-auto mx-auto mb-6 opacity-80">
+                 <h2 class="text-3xl font-serif text-white">The Superior Choice</h2>
+            </div>
+            
+            <div class="glass-luxury rounded-2xl overflow-hidden p-1">
+                <div class="grid grid-cols-3 bg-black/50 text-center py-6 border-b border-white/5">
+                    <div class="text-gray-500 font-serif italic">Feature</div>
+                    <div class="text-luxury-gold font-bold tracking-widest uppercase text-sm flex justify-center items-center gap-2">
+                        <img src="images.png" class="h-6 w-auto" onerror="this.style.display='none'"> 
+                        <!-- Logo in header -->
+                    </div>
+                    <div class="text-gray-500 text-sm uppercase tracking-widest">Others</div>
+                </div>
+                <!-- Rows -->
+                <div class="grid grid-cols-3 text-center py-6 border-b border-white/5 hover:bg-white/5 transition-colors">
+                    <div class="text-white text-sm">Design Philosophy</div>
+                    <div class="text-luxury-goldLight font-medium">Compact & Luxury</div>
+                    <div class="text-gray-600 text-sm">Industrial Bulky</div>
+                </div>
+                <div class="grid grid-cols-3 text-center py-6 border-b border-white/5 hover:bg-white/5 transition-colors">
+                    <div class="text-white text-sm">Warranty</div>
+                    <div class="text-luxury-goldLight font-medium text-lg">25 Years</div>
+                    <div class="text-gray-600 text-sm">10-12 Years</div>
+                </div>
+                <div class="grid grid-cols-3 text-center py-6 border-b border-white/5 hover:bg-white/5 transition-colors">
+                    <div class="text-white text-sm">Safety Voltage</div>
+                    <div class="text-luxury-goldLight font-medium">&lt; 60V (Safe)</div>
+                    <div class="text-gray-600 text-sm">600-1000V (High Risk)</div>
+                </div>
+                <div class="grid grid-cols-3 text-center py-6 hover:bg-white/5 transition-colors">
+                    <div class="text-white text-sm">Installation</div>
+                    <div class="text-luxury-goldLight font-medium">Plug & Play</div>
+                    <div class="text-gray-600 text-sm">Complex Wiring</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery / Lifestyle -->
+    <section class="py-0">
+        <div class="grid md:grid-cols-2">
+            <div class="h-96 md:h-[600px] bg-[url('https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&w=2069&auto=format&fit=crop')] bg-cover bg-center grayscale hover:grayscale-0 transition-all duration-1000 relative group">
+                <div class="absolute inset-0 bg-black/40 group-hover:bg-transparent transition-all"></div>
+                <div class="absolute bottom-10 left-10">
+                    <h4 class="text-2xl font-serif text-white mb-2">Residential Elite</h4>
+                    <p class="text-gray-300 text-sm">Perfect integration with modern architecture.</p>
+                </div>
+            </div>
+             <div class="h-96 md:h-[600px] bg-[url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=2070&auto=format&fit=crop')] bg-cover bg-center grayscale hover:grayscale-0 transition-all duration-1000 relative group">
+                <div class="absolute inset-0 bg-black/40 group-hover:bg-transparent transition-all"></div>
+                 <div class="absolute bottom-10 left-10">
+                    <h4 class="text-2xl font-serif text-white mb-2">Seamless Design</h4>
+                    <p class="text-gray-300 text-sm">Hidden power, visible beauty.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA & Footer -->
+    <footer id="contact" class="bg-[#050505] pt-24 pb-12 border-t border-luxury-gold/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-12 mb-20">
+                <div class="col-span-1 md:col-span-2">
+                    <img id="footer-logo" src="" class="h-16 w-auto mb-8 opacity-90">
+                    <p class="text-gray-400 font-light leading-relaxed max-w-sm mb-8">
+                        ยกระดับคุณภาพชีวิตและการอยู่อาศัย ด้วยพลังงานสะอาดที่มาพร้อมกับรสนิยม
+                    </p>
+                    <div class="flex space-x-6">
+                        <a href="#" class="w-10 h-10 border border-white/20 rounded-full flex items-center justify-center text-white hover:bg-luxury-gold hover:border-luxury-gold hover:text-black transition-all"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="w-10 h-10 border border-white/20 rounded-full flex items-center justify-center text-white hover:bg-luxury-gold hover:border-luxury-gold hover:text-black transition-all"><i class="fab fa-line"></i></a>
+                        <a href="#" class="w-10 h-10 border border-white/20 rounded-full flex items-center justify-center text-white hover:bg-luxury-gold hover:border-luxury-gold hover:text-black transition-all"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-serif text-lg mb-8 italic">Contact Concierge</h4>
+                    <ul class="space-y-4 text-gray-400 font-light text-sm">
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-phone mt-1 text-luxury-gold"></i>
+                            <span id="contact-tel">02-XXX-XXXX</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-envelope mt-1 text-luxury-gold"></i>
+                            <span>concierge@auris-energy.com</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-map-marker-alt mt-1 text-luxury-gold"></i>
+                            <span>AURIS HQ, Bangkok</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                 <div>
+                    <h4 class="text-white font-serif text-lg mb-8 italic">Newsletter</h4>
+                    <form class="flex flex-col gap-4">
+                        <input type="email" placeholder="Email Address" class="bg-white/5 border border-white/10 px-4 py-3 text-white focus:outline-none focus:border-luxury-gold text-sm placeholder-gray-600">
+                        <button class="bg-luxury-gold text-black py-3 px-6 font-bold uppercase text-xs tracking-widest hover:bg-white transition-colors">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center text-gray-600 text-xs tracking-wider">
+                <p>&copy; 2024 AURIS Energy. All Rights Reserved.</p>
+                <div class="flex gap-6 mt-4 md:mt-0">
+                    <a href="#" class="hover:text-luxury-gold">Privacy Policy</a>
+                    <a href="#" class="hover:text-luxury-gold">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Init Animation
+        AOS.init({
+            once: true,
+            offset: 100,
+        });
+
+        // Populate Data
+        document.addEventListener('DOMContentLoaded', () => {
+            // Function to set logo or hide if missing
+            const setLogo = (id) => {
+                const el = document.getElementById(id);
+                if(el) {
+                    el.src = websiteData.logo;
+                    el.onerror = () => {
+                        console.warn('Logo not found, please ensure images.png is in the folder');
+                        // Optional fallback logic
+                    };
+                }
+            };
+
+            // Set Logos everywhere
+            ['nav-logo', 'hero-logo', 'mobile-menu-logo', 'logo-small-1', 'logo-small-2', 'footer-logo', 'comp-logo'].forEach(setLogo);
+
+            // Set Product Images
+            const setImg = (id, src) => {
+                const el = document.getElementById(id);
+                if(el) el.src = src;
+            };
+            setImg('product-img-1', websiteData.productImage);
+            setImg('product-img-2', websiteData.combinerImage);
+
+            // Set Contact
+            document.getElementById('contact-tel').textContent = websiteData.contact.tel;
+
+            // Remove Preloader
+            setTimeout(() => {
+                const preloader = document.getElementById('preloader');
+                preloader.style.opacity = '0';
+                setTimeout(() => {
+                    preloader.style.display = 'none';
+                }, 800);
+            }, 1500);
+        });
+
+        // Mobile Menu Toggle
+        function toggleMobile() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('translate-x-full');
+        }
+        document.getElementById('mobile-btn').addEventListener('click', toggleMobile);
+        document.getElementById('close-mobile').addEventListener('click', toggleMobile);
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if(window.scrollY > 50) {
+                nav.classList.add('bg-black/95', 'shadow-lg');
+                nav.classList.remove('h-24');
+                nav.classList.add('h-20');
+            } else {
+                nav.classList.remove('bg-black/95', 'shadow-lg', 'h-20');
+                nav.classList.add('h-24');
+            }
+        });
+    </script>
+</body>
+</html>
